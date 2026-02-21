@@ -1,0 +1,24 @@
+# ─── Core ─────────────────────────────────────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9      # file uploads
+pydantic>=2.0.0
+
+# ─── Vision & ML ──────────────────────────────────────────────────────────────
+opencv-python-headless>=4.9.0
+numpy>=1.26.0
+ultralytics>=8.2.0            # YOLOv8 + ByteTrack
+mediapipe>=0.10.0             # skeleton-based action recognition (default backend)
+
+# ─── Cloud Storage (optional — install what you need) ─────────────────────────
+boto3>=1.34.0                 # AWS S3
+# google-cloud-storage>=2.16.0  # GCS
+# azure-storage-blob>=12.19.0   # Azure Blob
+
+# ─── CNN backend (optional, needs GPU) ────────────────────────────────────────
+# torch>=2.0.0
+# torchvision>=0.15.0
+# pytorchvideo                  # pip install pytorchvideo
+
+# ─── Utils ────────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0

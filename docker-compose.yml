@@ -1,0 +1,48 @@
+version: "3.9"
+
+services:
+  sentinel:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # ── Action backend: skeleton | cnn | llm ──────────────────────────────
+      - ACTION_BACKEND=skeleton
+
+      # ── Detection tuning ──────────────────────────────────────────────────
+      - CONF_THRESHOLD=0.5
+      - FRAME_SKIP=2
+
+      # ── AWS S3 (optional) ─────────────────────────────────────────────────
+      # - AWS_ACCESS_KEY_ID=your_key
+      # - AWS_SECRET_ACCESS_KEY=your_secret
+      # - AWS_REGION=us-east-1
+
+      # ── GCS (optional) ────────────────────────────────────────────────────
+      # - GOOGLE_APPLICATION_CREDENTIALS=/run/secrets/gcp_creds
+
+      # ── Azure Blob (optional) ─────────────────────────────────────────────
+      # - AZURE_STORAGE_CONNECTION_STRING=DefaultEndpointsProtocol=https;...
+
+      # ── LLM backend API key (optional) ────────────────────────────────────
+      # - OPENAI_API_KEY=sk-...
+
+    volumes:
+      - cctv_uploads:/tmp/cctv_uploads
+      - cctv_clips:/tmp/cctv_clips
+      # Uncomment to access your local videos:
+      # - /path/to/your/videos:/videos:ro
+
+    restart: unless-stopped
+    # Uncomment for GPU support:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  cctv_uploads:
+  cctv_clips:
